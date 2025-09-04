@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <title>サイトコンテンツ認証システム</title>
+  <style>
+<!--
+.inithide {
+  display: none;
+}
+div.form {
+  text-align: center;
+}
+div.form div {
+  padding: 0.5em 0;
+}
+-->
+  </style><script>
+<!--
+function auth_submit_email_exec() {
+}
+function auth_submit_totp_exec() {
+}
+window.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('auth_submit_email').addEventListener('click', auth_submit_email_exec);
+  document.getElementById('auth_submit_totp').addEventListener('click', auth_submit_totp_exec);
+  document.getElementById('auth_use_totp').addEventListener('click', function() {
+    document.getElementById('auth_use_totp_form').classList.remove('inithide');
+    document.getElementById('auth_use_totp_submit').classList.remove('inithide');
+  });
+});
+-->
+  </script>
+</head>
+<body>
+<h1>サイトコンテンツ認証システム</h1>
+<p>
+  このサイトでは、コンテンツを表示する際にユーザ認証が必要になっております。<br>
+  ユーザ認証についての案内を受けていない場合には、このURLの紹介を受けた方に詳細をお問い合わせいただくか、<a class="helppage">認証システム利用マニュアル</a>をご覧ください。
+  登録されているメールアドレスが分かっている場合は以下のフォームに入力いただくことで、認証コードをメールで送信します。
+</p>
+<h2>利用できる認証方式について</h2>
+<p>
+  このサイトでは、以下の認証方式を利用可能です。なお、登録されているメールアドレスごとに認証データが作成されますので、2つ以上のメールアドレスをご利用の際はご注意ください。<br>
+  また、一度認証を行うと、同じブラウザで同じサイトへアクセスする際には、最終閲覧時間から<span id="cookie-expiration"></span>時間以内は再度の認証が求められることはありません。
+  なお、cookieを利用している都合上、この同じシステムを利用している違うドメインのサイトへのアクセス時には、ドメインごとに再度の認証が必要になります。
+</p>
+<ul>
+  <li>認証コードをメールで送信する: 以下のフォームにメールアドレスを入力すると認証コードがメールで送信されます。<span id="email-code-min"></span>分以内に認証コードを利用してください</li>
+  <li>ワンタイムパスワードを入力する: <a id="user-config">ユーザ設定画面</a>よりワンタイムパスワードの利用設定を行った場合、アプリで表示される6桁の数字を入力することで認証を行えます (ワンタイムパスワードはシステム全体で共通です)</li>
+</ul>
+<hr>
+<div id="auth-init" class="form">
+  <div>
+    <div>
+      <label for="auth_email">メールアドレス:</label>
+      <input type="email" id="auth_email" name="auth_email" size="50" placeholder="username@example.net">
+    </div>
+    <div>
+      <input type="button" id="auth_use_totp" value="ワンタイムパスワードを利用する場合はこちらをクリック">
+    </div>
+    <div class="inithide" id="auth_use_totp_form">
+      <label for="auth_totp">ワンタイムパスワードを入力:</label>
+      <input type="text" id="auth_totp" name="auth_totp" size="10" placeholder="6桁の数字">
+      <br>
+      <span>アプリで<span id="totp_label_name"></span>のラベルがついているワンタイムパスワードを入力してください</span>
+    </div>
+    <div>
+      <input type="submit" id="auth_submit_email" value="認証コードを送信">
+      <span class="inithide" id="auth_use_totp_submit">
+        <input type="submit" id="auth_submit_totp" value="ワンタイムパスワードで認証">
+      </span>
+    </div>
+  </div>
+</div>
+<div id="auth-code" class="inithide form">
+</div>
+</body>
+</html>

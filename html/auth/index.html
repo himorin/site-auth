@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <title>サイト認証システム管理パネル</title>
+  <style>
+<!--
+  div.buttons { display: flex; flex-wrap: wrap; justify-content: space-evenly; }
+  div.buttons div { width: 30vw; text-align: center; background-color: #eeeeee; border-radius: 1em; }
+  div.buttons div a { font-weight: bold; font-size: 2em; display: block; padding: 2em; text-decoration: none; color: black; }
+-->
+  </style>
+</head>
+<body>
+<h1>サイト認証システム管理パネル</h1>
+<p>
+  このサイトは、サイト認証システムのアカウント設定、サイト管理設定を行うサービスです。
+</p>
+<h2>ターゲットサイトリスト</h2>
+<p>
+  このシステムで管理されているサイトの一覧は以下になります。
+</p>
+<h2>システムの概要</h2>
+<ul>
+  <li>ユーザ認証は、メールでログインコードを送信する方式が既定ですが、このページの個別ユーザ設定からワンタイムパスワードの利用設定も行えます。</li>
+</ul>
+<ul id="target-sites"></ul>
+<hr>
+<div class="buttons">
+  <div><a href="admin.html" title="ユーザリストの編集、サイトの公開設定などのサービス管理者メニュー">サービス管理</a></div>
+  <div><a href="user.html" title="個別ユーザの認証設定や確認など">個別ユーザ設定</a></div>
+</div>
+</body>
+</html>

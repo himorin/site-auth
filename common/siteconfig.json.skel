@@ -1,0 +1,10 @@
+{
+  "db_user": "",
+  "db_pass": "",
+  "db_host": "",
+  "db_name": "",
+  "db_port": "",
+  "log_tz": "",
+  "log_fname": "",
+  "loghead": ""
+}
